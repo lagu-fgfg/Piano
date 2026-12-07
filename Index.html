@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Piano Web Sederhana</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #333; margin: 0; }
+        .piano { display: flex; background: #000; padding: 10px; border-radius: 10px; }
+        .key { width: 40px; height: 150px; border: 1px solid #000; box-sizing: border-box; cursor: pointer; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 10px; font-weight: bold; border-radius: 0 0 5px 5px; }
+        .white { background: #fff; color: #000; z-index: 1; }
+        .white:active { background: #ccc; }
+        .black { background: #000; color: #fff; width: 30px; height: 100px; margin-left: -15px; margin-right: -15px; z-index: 2; border-radius: 0 0 3px 3px; }
+        .black:active { background: #333; }
+    </style>
+</head>
+<body>
+
+<div class="piano">
+    <button class="key white" onclick="playTone(261.63)">C</button>
+    <button class="key black" onclick="playTone(277.18)">C#</button>
+    <button class="key white" onclick="playTone(293.66)">D</button>
+    <button class="key black" onclick="playTone(311.13)">D#</button>
+    <button class="key white" onclick="playTone(329.63)">E</button>
+    <button class="key white" onclick="playTone(349.23)">F</button>
+    <button class="key black" onclick="playTone(369.99)">F#</button>
+    <button class="key white" onclick="playTone(392.00)">G</button>
+    <button class="key black" onclick="playTone(415.30)">G#</button>
+    <button class="key white" onclick="playTone(440.00)">A</button>
+    <button class="key black" onclick="playTone(466.16)">A#</button>
+    <button class="key white" onclick="playTone(493.88)">B</button>
+</div>
+
+<script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1);
+    }
+</script>
+
+</body>
+</html>
