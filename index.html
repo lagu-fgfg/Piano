@@ -2,47 +2,147 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Piano Web Sederhana</title>
+    <title>Piano Web Elegan</title>
     <style>
-        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #333; margin: 0; }
-        .piano { display: flex; background: #000; padding: 10px; border-radius: 10px; }
-        .key { width: 40px; height: 150px; border: 1px solid #000; box-sizing: border-box; cursor: pointer; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 10px; font-weight: bold; border-radius: 0 0 5px 5px; }
-        .white { background: #fff; color: #000; z-index: 1; }
-        .white:active { background: #ccc; }
-        .black { background: #000; color: #fff; width: 30px; height: 100px; margin-left: -15px; margin-right: -15px; z-index: 2; border-radius: 0 0 3px 3px; }
-        .black:active { background: #333; }
+        :root {
+            --white-width: 60px;
+            --white-height: 200px;
+            --black-width: 40px;
+            --black-height: 120px;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .piano-wrapper {
+            background: #333;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .piano {
+            position: relative;
+            display: flex;
+            background: #111;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .key {
+            user-select: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 15px;
+            font-weight: bold;
+            transition: all 0.1s ease;
+        }
+
+        .key.white {
+            width: var(--white-width);
+            height: var(--white-height);
+            background: linear-gradient(to bottom, #ffffff 0%, #eeeeee 100%);
+            border: 1px solid #ccc;
+            border-radius: 0 0 5px 5px;
+            color: #333;
+            z-index: 1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .key.white:active, .key.white.active {
+            background: linear-gradient(to bottom, #d0d0d0 0%, #bbbbbb 100%);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            transform: translateY(2px);
+        }
+
+        .key.black {
+            position: absolute;
+            width: var(--black-width);
+            height: var(--black-height);
+            background: linear-gradient(to bottom, #444 0%, #000 100%);
+            border-radius: 0 0 4px 4px;
+            color: #fff;
+            z-index: 2;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+            margin-left: calc((var(--white-width) / 2) - (var(--black-width) / 2));
+        }
+
+        .key.black:active, .key.black.active {
+            background: linear-gradient(to bottom, #222 0%, #000 100%);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            transform: translateY(2px);
+        }
+
+        /* Posisi tuts hitam */
+        .key.black:nth-child(2) { left: calc(var(--white-width) - 20px); }
+        .key.black:nth-child(4) { left: calc((var(--white-width) * 2) - 20px); }
+        .key.black:nth-child(7) { left: calc((var(--white-width) * 4) - 20px); }
+        .key.black:nth-child(9) { left: calc((var(--white-width) * 5) - 20px); }
+        .key.black:nth-child(11) { left: calc((var(--white-width) * 6) - 20px); }
     </style>
 </head>
 <body>
 
-<div class="piano">
-    <button class="key white" onclick="playTone(261.63)">C</button>
-    <button class="key black" onclick="playTone(277.18)">C#</button>
-    <button class="key white" onclick="playTone(293.66)">D</button>
-    <button class="key black" onclick="playTone(311.13)">D#</button>
-    <button class="key white" onclick="playTone(329.63)">E</button>
-    <button class="key white" onclick="playTone(349.23)">F</button>
-    <button class="key black" onclick="playTone(369.99)">F#</button>
-    <button class="key white" onclick="playTone(392.00)">G</button>
-    <button class="key black" onclick="playTone(415.30)">G#</button>
-    <button class="key white" onclick="playTone(440.00)">A</button>
-    <button class="key black" onclick="playTone(466.16)">A#</button>
-    <button class="key white" onclick="playTone(493.88)">B</button>
+<div class="piano-wrapper">
+    <div class="piano">
+        <!-- C -->
+        <button class="key white" onmousedown="playTone(261.63)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">C</button>
+        <!-- C# -->
+        <button class="key black" onmousedown="playTone(277.18)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">C#</button>
+        <!-- D -->
+        <button class="key white" onmousedown="playTone(293.66)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">D</button>
+        <!-- D# -->
+        <button class="key black" onmousedown="playTone(311.13)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">D#</button>
+        <!-- E -->
+        <button class="key white" onmousedown="playTone(329.63)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">E</button>
+        <!-- F -->
+        <button class="key white" onmousedown="playTone(349.23)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">F</button>
+        <!-- F# -->
+        <button class="key black" onmousedown="playTone(369.99)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">F#</button>
+        <!-- G -->
+        <button class="key white" onmousedown="playTone(392.00)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">G</button>
+        <!-- G# -->
+        <button class="key black" onmousedown="playTone(415.30)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">G#</button>
+        <!-- A -->
+        <button class="key white" onmousedown="playTone(440.00)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">A</button>
+        <!-- A# -->
+        <button class="key black" onmousedown="playTone(466.16)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">A#</button>
+        <!-- B -->
+        <button class="key white" onmousedown="playTone(493.88)" onmouseup="removeActive(this)" onmouseleave="removeActive(this)">B</button>
+    </div>
 </div>
 
 <script>
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
     function playTone(freq) {
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 1);
+        osc.stop(audioCtx.currentTime + 0.8);
+    }
+
+    function removeActive(element) {
+        // Efek visual tambahan bisa di sini jika perlu
     }
 </script>
 
